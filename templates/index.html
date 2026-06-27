@@ -1,0 +1,274 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faizan Iftikhar - Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Faizan</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+        <div class="hero-content">
+            <div class="profile-img-container">
+                <img src="/media/profile/Pic1.jpeg" alt="Faizan Iftikhar" class="profile-img">
+            </div>
+            <h1 class="hero-name">{{ profile.name|default:"Muhammad Faizan Iftikhar" }}</h1>
+            <p class="tagline">{{ profile.tagline|default:"Computer Science Student | Aspiring Software Developer | Graphic Designer" }}</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Contact Me</a>
+                <a href="{% if profile.resume_link %}{{ profile.resume_link }}{% else %}#{% endif %}" class="btn btn-secondary">Download Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                {% if profile.about_text %}
+                    <p>{{ profile.about_text|linebreaks }}</p>
+                {% else %}
+                    <p>I am <strong>Muhammad Faizan Iftikhar</strong>, a Computer Science student at the <strong>University of Management and Technology (UMT), Lahore</strong>, currently pursuing my BSCS degree. My academic journey has provided me with a solid foundation in programming, software engineering, databases, and modern computing concepts.</p>
+                    <p>Before joining university, I completed my Matriculation from <strong>The Educators School</strong> and my <strong>FSc (Pre-Engineering)</strong> from <strong>Punjab College Main Campus</strong>, where my interest in technology and problem-solving began to grow.</p>
+                    <p>Alongside my studies, I successfully completed a <strong>Graphic Designing</strong> course, gaining practical experience with <strong>Adobe Photoshop</strong>, image editing, branding, and digital content creation. I enjoy combining creativity with technology to build visually appealing and functional digital experiences.</p>
+                    <p>I have experience working with <strong>C++, Python, PowerShell, Node.js, MySQL, SQLite, and Canva</strong>, and I continuously improve my programming and problem-solving skills by building academic and personal projects.</p>
+                    <p>My goal is to become a professional software developer who creates innovative, user-friendly, and impactful applications while continuously learning new technologies.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education section">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Bachelor of Science in Computer Science</h3>
+                        <h4>University of Management and Technology (UMT), Lahore</h4>
+                        <span class="timeline-date">2023 – Present (Expected Graduation: 2027)</span>
+                        <p>Currently pursuing a BSCS degree while building strong knowledge in software development, databases, operating systems, programming, and modern computing technologies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                {% if skills %}
+                    {% for skill in skills %}
+                    <div class="skill-card">
+                        <i class="{{ skill.icon_class|default:'fas fa-code' }} skill-icon"></i>
+                        <h4 class="skill-name">{{ skill.name }}</h4>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" data-progress="{{ skill.progress }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <!-- Hardcoded if no db entries -->
+                    <div class="skill-card"><i class="fas fa-code skill-icon"></i><h4 class="skill-name">C++</h4><div class="progress-bar-container"><div class="progress-bar" data-progress="80%"></div></div></div>
+                    <div class="skill-card"><i class="fab fa-python skill-icon"></i><h4 class="skill-name">Python</h4><div class="progress-bar-container"><div class="progress-bar" data-progress="85%"></div></div></div>
+                    <div class="skill-card"><i class="fab fa-node-js skill-icon"></i><h4 class="skill-name">Node.js</h4><div class="progress-bar-container"><div class="progress-bar" data-progress="70%"></div></div></div>
+                    <div class="skill-card"><i class="fas fa-terminal skill-icon"></i><h4 class="skill-name">PowerShell</h4><div class="progress-bar-container"><div class="progress-bar" data-progress="60%"></div></div></div>
+                    <div class="skill-card"><i class="fas fa-database skill-icon"></i><h4 class="skill-name">MySQL & SQLite</h4><div class="progress-bar-container"><div class="progress-bar" data-progress="75%"></div></div></div>
+                    <div class="skill-card"><i class="fas fa-paint-brush skill-icon"></i><h4 class="skill-name">Adobe Photoshop</h4><div class="progress-bar-container"><div class="progress-bar" data-progress="90%"></div></div></div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                {% if projects %}
+                    {% for project in projects %}
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            {% if project.image %}
+                                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                            {% else %}
+                                <span>{{ project.title }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">{{ project.title }}</h3>
+                            <p class="project-tech">{{ project.technologies }}</p>
+                            <p class="project-desc">{{ project.description }}</p>
+                            <a href="{{ project.github_link|default:'#' }}" class="btn btn-sm btn-outline">GitHub</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <!-- Hardcoded if no db entries -->
+                    <div class="project-card">
+                        <div class="project-img-placeholder"><span>Student Management</span></div>
+                        <div class="project-info">
+                            <h3 class="project-title">Student Management System</h3>
+                            <p class="project-tech">C++</p>
+                            <p class="project-desc">Academic Project for managing student records.</p>
+                            <a href="#" class="btn btn-sm btn-outline">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-img-placeholder"><span>Portfolio</span></div>
+                        <div class="project-info">
+                            <h3 class="project-title">Personal Portfolio Website</h3>
+                            <p class="project-tech">HTML CSS JavaScript</p>
+                            <p class="project-desc">Modern single-page scrolling portfolio.</p>
+                            <a href="#" class="btn btn-sm btn-outline">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-img-placeholder"><span>DBMS</span></div>
+                        <div class="project-info">
+                            <h3 class="project-title">Database Management System</h3>
+                            <p class="project-tech">MySQL + SQLite</p>
+                            <p class="project-desc">Database design and implementation.</p>
+                            <a href="#" class="btn btn-sm btn-outline">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-img-placeholder"><span>Design</span></div>
+                        <div class="project-info">
+                            <h3 class="project-title">Graphic Design Portfolio</h3>
+                            <p class="project-tech">Adobe Photoshop + Canva</p>
+                            <p class="project-desc">Creative posters and social media designs.</p>
+                            <a href="#" class="btn btn-sm btn-outline">Behance</a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+        <div class="container">
+            <h2 class="section-title">Services</h2>
+            <div class="services-grid">
+                {% if services %}
+                    {% for service in services %}
+                    <div class="service-card">
+                        <h3 class="service-title">{{ service.title }}</h3>
+                        <p class="service-desc">{{ service.description }}</p>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <!-- Hardcoded -->
+                    <div class="service-card">
+                        <h3 class="service-title">Web Development</h3>
+                        <p class="service-desc">Building responsive websites using HTML, CSS, JavaScript, and Django.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3 class="service-title">Software Development</h3>
+                        <p class="service-desc">Developing desktop and academic applications using C++ and Python.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3 class="service-title">Graphic Designing</h3>
+                        <p class="service-desc">Creating creative posters, social media designs, and image editing using Adobe Photoshop and Canva.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>{{ profile.phone|default:"03044636544" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span><a href="mailto:{{ profile.email|default:'iftikharfaizan511@gmail.com' }}">{{ profile.email|default:"iftikharfaizan511@gmail.com" }}</a></span>
+                    </div>
+                    <div class="social-links">
+                        <a href="{{ profile.github_link|default:'https://github.com/iftikharfaizan511-dev' }}"><i class="fab fa-github"></i></a>
+                        <a href="{{ profile.linkedin_link|default:'https://www.linkedin.com/in/faizan-iftikhar-44b80a419' }}"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    {% if success_message %}
+                        <div class="alert alert-success">{{ success_message }}</div>
+                    {% endif %}
+                    <form method="POST" action="{% url 'home' %}#contact">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 {{ profile.name|default:"Muhammad Faizan Iftikhar" }}. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="mailto:{{ profile.email|default:'iftikharfaizan511@gmail.com' }}">{{ profile.email|default:'iftikharfaizan511@gmail.com' }}</a>
+                    <span>|</span>
+                    <span>{{ profile.phone|default:'03044636544' }}</span>
+                </div>
+                <a href="#home" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
